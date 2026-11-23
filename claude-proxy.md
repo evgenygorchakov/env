@@ -1,6 +1,6 @@
 # Claude Code through a proxy
 
-Claude Code connects to Privoxy at `127.0.0.1:8120`. Privoxy forwards requests to an authenticated SOCKS5 proxy. Firefox uses the same proxy for selected domains.
+Claude Code connects to Privoxy at `127.0.0.1:8120`. Privoxy forwards requests to an authenticated SOCKS5 proxy. Brave uses the same proxy for browsing, as configured in `/etc/brave/policies/managed/privoxy-only.json`.
 
 ## Privoxy on Fedora
 
@@ -79,35 +79,6 @@ Create these permanent, enabled rules in `/etc/opensnitchd/rules/`. Give all thr
 | `001-claude-reject-direct` | Any | Reject |
 
 Start the firewall with `sudo systemctl enable --now opensnitchd`. The rules apply while the daemon runs. Shell commands launched by Claude inherit the proxy variables and follow their own firewall rules.
-
-## Firefox
-
-Save the following as `~/.config/privoxy/claude.pac`. It routes the listed domains and their subdomains through Privoxy, including two sites used for IP checks.
-
-```js
-function FindProxyForURL(url, host) {
-  host = host.toLowerCase();
-  var domains = ["claude.ai", "claude.com", "anthropic.com", "claudeusercontent.com",
-                 "browserleaks.com", "maxmind.com"];
-  for (var i = 0; i < domains.length; i++) {
-    if (host === domains[i] || dnsDomainIs(host, "." + domains[i])) {
-      return "PROXY 127.0.0.1:8120";
-    }
-  }
-  return "DIRECT";
-}
-```
-
-Open `about:profiles`, find the active profile's **Root Directory**, and add these lines to its `user.js`.
-
-```js
-user_pref("network.proxy.type", 2);
-user_pref("network.proxy.autoconfig_url", "file:///home/evgn/.config/privoxy/claude.pac");
-user_pref("network.proxy.failover_direct", false);
-user_pref("media.peerconnection.ice.proxy_only_if_behind_proxy", true);
-```
-
-Restart Firefox. Compare the `ip=` lines on [Claude](https://claude.ai/cdn-cgi/trace) and [Cloudflare](https://www.cloudflare.com/cdn-cgi/trace). Claude should show the proxy IP and Cloudflare your usual IP.
 
 ## Changing the upstream or diagnosing a failure
 
