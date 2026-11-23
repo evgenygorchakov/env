@@ -68,17 +68,21 @@ Merge these entries into `env` in `~/.claude/settings.json` and `~/.claude-work/
 }
 ```
 
-OpenSnitch blocks direct connections from the Claude Code executable. Install `opensnitch` with DNF. In `/etc/opensnitchd/default-config.json`, set `ProcMonitorMethod` to `proc` and `Internal.FlushConnsOnStart` to `false` to preserve existing connections on startup.
+## OpenSnitch
 
-Create these permanent, enabled rules in `/etc/opensnitchd/rules/`. Give all three precedence and match the process path with the regex `^/home/evgn/\.local/share/claude/versions/`.
+OpenSnitch allows Claude Code and Brave to reach Privoxy over loopback and rejects their direct connections to other hosts.
 
-| Rule name | Destination network | Action |
-| --- | --- | --- |
-| `000-claude-allow-loopback` | `127.0.0.0/8` | Allow |
-| `000-claude-allow-loopback6` | `::1/128` | Allow |
-| `001-claude-reject-direct` | Any | Reject |
+Install the firewall with `sudo dnf install opensnitch`. In `/etc/opensnitchd/default-config.json`, set `ProcMonitorMethod` to `proc` and `Internal.FlushConnsOnStart` to `false` to preserve existing connections on startup.
 
-Start the firewall with `sudo systemctl enable --now opensnitchd`. The rules apply while the daemon runs. Shell commands launched by Claude inherit the proxy variables and follow their own firewall rules.
+In `/etc/opensnitchd/rules/`, create the following JSON rules. Match Claude Code by the process path regex `^/home/evgn/\.local/share/claude/versions/` and Brave by `^/opt/brave\.com/brave/`. Set each rule to permanent and enable both the rule and its precedence flag.
+
+| Claude Code rule | Brave rule | Destination | Action |
+| --- | --- | --- | --- |
+| `000-claude-allow-loopback` | `000-brave-allow-loopback` | `127.0.0.0/8` | Allow |
+| `000-claude-allow-loopback6` | `000-brave-allow-loopback6` | `::1/128` | Allow |
+| `001-claude-reject-direct` | `001-brave-reject-direct` | Any remaining destination | Reject |
+
+Start the daemon with `sudo systemctl enable --now opensnitchd` and verify that `systemctl is-active opensnitchd` reports `active`. The rules apply while the daemon runs. Shell commands launched by Claude inherit the proxy variables and follow their own firewall rules.
 
 ## Changing the upstream or diagnosing a failure
 
