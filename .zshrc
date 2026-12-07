@@ -9,12 +9,6 @@ setopt hist_ignore_all_dups
 # Colors
 autoload -U colors && colors
 
-# Key bindings
-bindkey -e
-bindkey ';5D' backward-word # Ctrl+Left
-bindkey ';5C' forward-word  # Ctrl+Right
-[[ -t 0 ]] && stty intr '^X'            # Ctrl+C is copy in terminal, so interrupt is Ctrl+X
-
 # Completion
 autoload -Uz compinit
 compinit -i -d ~/.cache/zcompcache

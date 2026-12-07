@@ -82,23 +82,7 @@ Disable file system scanning:
 gsettings set org.freedesktop.Tracker3.Miner.Files crawling-interval -2
 ```
 
-### Keyboard
-
-Switch language by Caps Lock (Caps Lock LED shows the second layout):
-
-```sh
-gsettings set org.gnome.desktop.input-sources xkb-options "['grp:caps_toggle', 'grp_led:caps']"
-```
-
 ### Terminal
-
-Set `Ctrl + C` and `Ctrl + V` for copy/paste in Ptyxis
-(interrupt moves to `Ctrl + X`, it is set in `zshrc`):
-
-```sh
-flatpak run --command=gsettings app.devsuite.Ptyxis set org.gnome.Ptyxis.Shortcuts copy-clipboard '<ctrl>c'
-flatpak run --command=gsettings app.devsuite.Ptyxis set org.gnome.Ptyxis.Shortcuts paste-clipboard '<ctrl>v'
-```
 
 Install zsh plugins and config:
 
