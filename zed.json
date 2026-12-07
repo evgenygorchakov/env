@@ -1,4 +1,23 @@
+// Zed settings — из github.com/evgenygorchakov/environment/zed.json
 {
+  "agent": {
+    "commit_message_model": {
+      "provider": "llama.cpp",
+      "model": "local-model",
+      "enable_thinking": false
+    },
+    "dock": "right",
+    "threads_sidebar": {
+      "position": "right"
+    },
+    "default_model": {
+      "provider": "llama.cpp",
+      "model": "local-model",
+      "enable_thinking": false
+    },
+    "favorite_models": [],
+    "model_parameters": []
+  },
   "cli_default_open_behavior": "existing_window",
   "agent_servers": {
     "claude-acp": {
@@ -6,13 +25,7 @@
     }
   },
   "auto_install_extensions": {
-    "adwaita-pastel": true,
-    "material-icon-theme": true,
-    "emmet": true,
-    "html": true,
-    "scss": true,
-    "twig": true,
-    "vue": true
+    "material-icon-theme": true
   },
   "outline_panel": {
     "dock": "left"
@@ -33,6 +46,14 @@
     "background_coloring": "disabled"
   },
   "show_completions_on_input": true,
+  "edit_predictions": {
+    "provider": "open_ai_compatible_api",
+    "open_ai_compatible_api": {
+      "api_url": "http://localhost:9931/v1/completions",
+      "model": "local-model",
+      "prompt_format": "qwen"
+    }
+  },
   "buffer_font_family": "Lilex",
   "icon_theme": "Material Icon Theme",
   "terminal": {
@@ -44,9 +65,9 @@
   "ui_font_size": 18,
   "buffer_font_size": 18,
   "theme": {
-    "mode": "system",
+    "mode": "dark",
     "light": "Adwaita Pastel Light",
-    "dark": "Adwaita Pastel Dark"
+    "dark": "macOS Classic Dark"
   },
   "git": {
     "inline_blame": {
@@ -64,56 +85,44 @@
   },
   "languages": {
     "Vue.js": {
+      "code_actions_on_format": {
+        "source.fixAll.eslint": true
+      },
       "format_on_save": "off",
       "prettier": { "allowed": false },
-      "formatter": { "code_action": "source.fixAll.eslint" }
+      "formatter": []
     },
     "JavaScript": {
+      "code_actions_on_format": {
+        "source.fixAll.eslint": true
+      },
       "format_on_save": "on",
       "prettier": { "allowed": false },
-      "formatter": { "code_action": "source.fixAll.eslint" }
+      "formatter": []
     },
     "TypeScript": {
+      "code_actions_on_format": {
+        "source.fixAll.eslint": true
+      },
       "format_on_save": "on",
       "prettier": { "allowed": false },
-      "formatter": { "code_action": "source.fixAll.eslint" }
+      "formatter": []
     }
   },
-  "edit_predictions": {
-    "codestral": {
-      "model": "codestral-latest"
-    },
-    "provider": "ollama",
-    "mode": "subtle",
-    "ollama": {
-      "model": "qwen2.5-coder:7b-base",
-      "api_url": "http://localhost:11434",
-      "prompt_format": "infer",
-      "max_output_tokens": 512
-    },
-    "disabled_globs": ["**/.env*", "**/*.pem"]
-  },
   "language_models": {
-    "ollama": {
-      "api_url": "http://localhost:11434",
+    "llama.cpp": {
+      "api_url": "http://localhost:9931",
+      "context_window": 8192,
       "auto_discover": false,
       "available_models": [
         {
-          "name": "qwen3.8:latest",
-          "display_name": "qwen3.8:latest",
-          "max_tokens": 65536,
-          "keep_alive": "30m",
-          "supports_tools": true
+          "name": "local-model",
+          "display_name": "local-model",
+          "max_tokens": 32768,
+          "supports_tools": true,
+          "supports_images": false
         }
       ]
     }
   },
-  "agent": {
-    "dock": "right",
-    "default_model": {
-      "provider": "ollama",
-      "model": "qwen3.8:latest"
-    },
-    "default_profile": "write"
-  }
 }
